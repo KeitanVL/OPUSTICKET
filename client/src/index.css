@@ -1,0 +1,803 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Grupo OPUS Brand Colors */
+    --opus-blue-dark: #2c4257;    /* Azul escuro da logo */
+    --opus-blue-light: #6b8fb0;   /* Azul claro da logo */
+    --opus-blue-accent: #4a6b85;  /* Tom intermediário */
+    --opus-gray-light: #9db4c7;   /* Cinza azulado claro */
+    
+    /* Core Colors - Light Theme com identidade OPUS */
+    --background: #FAFBFC;
+    --foreground: #2c4257;
+    --border: #E2E8F0;
+    --input: #FFFFFF;
+    --ring: #6b8fb0;
+    
+    /* Card Colors */
+    --card: #FFFFFF;
+    --card-foreground: #2c4257;
+    
+    /* Popover Colors */
+    --popover: #FFFFFF;
+    --popover-foreground: #2c4257;
+    
+    /* Muted Colors */
+    --muted: #F8FAFC;
+    --muted-foreground: #334155;
+    
+    /* Primary Colors - Usando azul OPUS */
+    --primary: #2c4257;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #243549;
+    
+    /* Secondary Colors - Usando azul claro OPUS */
+    --secondary: #6b8fb0;
+    --secondary-foreground: #FFFFFF;
+    --secondary-hover: #5a7a9a;
+    
+    /* Accent Colors - Mantendo tom complementar */
+    --accent: #4a6b85;
+    --accent-foreground: #FFFFFF;
+    --accent-hover: #3d5870;
+    
+    /* Success Colors */
+    --success: #059669;
+    --success-foreground: #FFFFFF;
+    
+    /* Warning Colors */
+    --warning: #D97706;
+    --warning-foreground: #FFFFFF;
+    
+    /* Error/Destructive Colors */
+    --error: #DC2626;
+    --error-foreground: #FFFFFF;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    
+    /* Grayscale system */
+    --gray-10: #F8FAFC;
+    --gray-20: #F1F5F9;
+    --gray-30: #E2E8F0;
+    --gray-50: #64748B;
+    --gray-70: #334155;
+    --gray-90: #0F172A;
+    --gray-100: #1E293B;
+    
+    --radius: 0.375rem;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom Tab Styling for OPUS brand */
+  [data-state="active"][data-testid="tab-pending"] {
+    background: linear-gradient(135deg, #D97706 0%, #DC2626 100%) !important;
+    color: white !important;
+  }
+  
+  [data-state="active"][data-testid="tab-processed"] {
+    background: linear-gradient(135deg, #059669 0%, #2c4257 100%) !important;
+    color: white !important;
+  }
+
+  .dark {
+    /* Core Colors - Dark Theme com identidade OPUS */
+    --background: #0F1419;
+    --foreground: #F1F5F9;
+    --border: #475569;
+    --input: #1E293B;
+    --ring: #6b8fb0;
+    
+    /* Card Colors */
+    --card: #1E293B;
+    --card-foreground: #F1F5F9;
+    
+    /* Popover Colors */
+    --popover: #1E293B;
+    --popover-foreground: #F1F5F9;
+    
+    /* Muted Colors */
+    --muted: #334155;
+    --muted-foreground: #CBD5E1;
+    
+    /* Primary Colors */
+    --primary: #3B82F6;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #2563EB;
+    
+    /* Secondary Colors */
+    --secondary: #475569;
+    --secondary-foreground: #FFFFFF;
+    --secondary-hover: #64748B;
+    
+    /* Accent Colors */
+    --accent: #F59E0B;
+    --accent-foreground: #000000;
+    --accent-hover: #FBBF24;
+    
+    /* Success Colors */
+    --success: #10B981;
+    --success-foreground: #FFFFFF;
+    
+    /* Warning Colors */
+    --warning: #F59E0B;
+    --warning-foreground: #000000;
+    
+    /* Error/Destructive Colors */
+    --error: #EF4444;
+    --error-foreground: #FFFFFF;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    
+    /* Grayscale system - Dark */
+    --gray-10: #0F172A;
+    --gray-20: #1E293B;
+    --gray-30: #334155;
+    --gray-50: #64748B;
+    --gray-70: #94A3B8;
+    --gray-90: #F1F5F9;
+    --gray-100: #F8FAFC;
+  }
+  
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+    line-height: normal;
+    font-family: inherit;
+    margin: unset;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    margin: 0;
+    padding: 0;
+    font-family: Inter;
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .shadow-enterprise {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-enterprise-lg {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .transition-enterprise {
+    transition: all 200ms ease-out;
+  }
+  
+  .transition-modal {
+    transition: all 300ms ease-in-out;
+  }
+  
+  /* Grupo OPUS Custom Classes */
+  .bg-opus-blue-dark { background-color: var(--opus-blue-dark); }
+  .bg-opus-blue-light { background-color: var(--opus-blue-light); }
+  .bg-opus-blue-accent { background-color: var(--opus-blue-accent); }
+  .text-opus-blue-dark { color: var(--opus-blue-dark); }
+  .text-opus-blue-light { color: var(--opus-blue-light); }
+  .border-opus-blue-dark { border-color: var(--opus-blue-dark); }
+  .hover\:bg-opus-blue-dark:hover { background-color: var(--opus-blue-dark); }
+  .hover\:bg-opus-blue-light:hover { background-color: var(--opus-blue-light); }
+
+  /* Role badge colors - Light and Dark mode */
+  .bg-purple-100 {
+    background-color: #f3e8ff !important;
+  }
+  .text-purple-800 {
+    color: #6b21a8 !important;
+  }
+  .bg-blue-100 {
+    background-color: #dbeafe !important;
+  }
+  .text-blue-800 {
+    color: #1e40af !important;
+  }
+  .bg-green-100 {
+    background-color: #dcfce7 !important;
+  }
+  .text-green-800 {
+    color: #166534 !important;
+  }
+  
+  /* Dark mode improvements for better text visibility */
+  .dark .text-gray-600 {
+    color: #94A3B8 !important;
+  }
+  .dark .text-gray-700 {
+    color: #CBD5E1 !important;
+  }
+  .dark .text-gray-800 {
+    color: #E2E8F0 !important;
+  }
+  .dark .text-gray-900 {
+    color: #F1F5F9 !important;
+  }
+  .dark .text-slate-600 {
+    color: #94A3B8 !important;
+  }
+  .dark .text-slate-700 {
+    color: #CBD5E1 !important;
+  }
+  .dark .text-slate-800 {
+    color: #E2E8F0 !important;
+  }
+  .dark .bg-white {
+    background-color: #1E293B !important;
+  }
+  .dark .bg-gray-50 {
+    background-color: #334155 !important;
+  }
+  .dark .bg-gray-100 {
+    background-color: #475569 !important;
+  }
+  .dark .border-gray-200 {
+    border-color: #475569 !important;
+  }
+  .dark .border-gray-300 {
+    border-color: #64748B !important;
+  }
+
+  /* Ticket Comments Scrollbar - SUPER VISIBLE */
+  #ticket-comments-scroll::-webkit-scrollbar {
+    width: 16px !important;
+    background: #e5e7eb !important;
+  }
+
+  #ticket-comments-scroll::-webkit-scrollbar-track {
+    background: #f9fafb !important;
+    border-radius: 8px !important;
+    border: 2px solid #d1d5db !important;
+    margin: 0 !important;
+  }
+
+  #ticket-comments-scroll::-webkit-scrollbar-thumb {
+    background: #4b5563 !important;
+    border-radius: 8px !important;
+    border: 1px solid #374151 !important;
+    min-height: 40px !important;
+  }
+
+  #ticket-comments-scroll::-webkit-scrollbar-thumb:hover {
+    background: #374151 !important;
+  }
+
+  #ticket-comments-scroll::-webkit-scrollbar-thumb:active {
+    background: #1f2937 !important;
+  }
+
+  #ticket-comments-scroll::-webkit-scrollbar-corner {
+    background: #f9fafb !important;
+  }
+
+  /* Firefox - Force scrollbar */
+  #ticket-comments-scroll {
+    scrollbar-width: auto !important;
+    scrollbar-color: #4b5563 #f9fafb !important;
+  }
+
+  /* Dark mode */
+  .dark #ticket-comments-scroll::-webkit-scrollbar-track {
+    background: #1f2937 !important;
+    border: 2px solid #374151 !important;
+  }
+
+  .dark #ticket-comments-scroll::-webkit-scrollbar-thumb {
+    background: #6b7280 !important;
+    border: 1px solid #9ca3af !important;
+  }
+
+  .dark #ticket-comments-scroll::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af !important;
+  }
+
+  .dark #ticket-comments-scroll {
+    scrollbar-color: #6b7280 #1f2937 !important;
+  }
+
+  /* Melhorar contraste no modo escuro */
+  .dark .text-gray-600 {
+    color: #E2E8F0 !important;
+  }
+
+  .dark .text-gray-900 {
+    color: #F8FAFC !important;
+  }
+
+  .dark .text-blue-800 {
+    color: #BFDBFE !important;
+  }
+
+  .dark .text-blue-700 {
+    color: #BFDBFE !important;
+  }
+
+  .dark .text-blue-900 {
+    color: #DBEAFE !important;
+  }
+
+  .dark .bg-blue-50\/30 {
+    background-color: rgba(71, 85, 105, 0.4) !important;
+  }
+
+  .dark .bg-blue-100\/50 {
+    background-color: rgba(71, 85, 105, 0.6) !important;
+  }
+
+  .dark .border-blue-200 {
+    color: #94A3B8 !important;
+    border-color: #64748B !important;
+  }
+
+  .dark .bg-blue-50 {
+    background-color: #475569 !important;
+  }
+
+  /* MODO ESCURO - ABORDAGEM SIMPLES E FUNCIONAL */
+  
+  /* Textos gerais no modo escuro - MELHORADOS PARA LEGIBILIDADE */
+  .dark .text-gray-900 {
+    color: #ffffff !important; /* Branco puro */
+  }
+  
+  .dark .text-gray-800 {
+    color: #f8fafc !important; /* Branco suave */
+  }
+  
+  .dark .text-gray-700 {
+    color: #f1f5f9 !important; /* Branco levemente acinzentado */
+  }
+  
+  .dark .text-gray-600 {
+    color: #e2e8f0 !important; /* Cinza bem claro */
+  }
+  
+  .dark .text-gray-500 {
+    color: #cbd5e1 !important; /* Cinza claro legível */
+  }
+
+  /* ========== COMENTÁRIOS NO MODO ESCURO ========== */
+  
+  /* Comentários normais (bg-gray-50) */
+  .dark .bg-gray-50 {
+    background-color: #374151 !important; /* Fundo escuro */
+    border-color: #4b5563 !important; /* Borda escura */
+  }
+  
+  /* Comentários do sistema (bg-gradient-to-r from-blue-50 to-indigo-50) */
+  .dark .from-blue-50 {
+    --tw-gradient-from: #1e3a8a !important; /* Azul escuro */
+  }
+  
+  .dark .to-indigo-50 {
+    --tw-gradient-to: #312e81 !important; /* Índigo escuro */
+  }
+  
+  .dark .border-blue-200 {
+    border-color: #3b82f6 !important; /* Azul médio */
+  }
+  
+  /* Textos dentro dos comentários */
+  .dark .bg-gray-50 .text-gray-800,
+  .dark .bg-gray-50 .text-gray-900,
+  .dark .bg-gray-50 p {
+    color: #f9fafb !important; /* Texto bem claro */
+  }
+  
+  /* Textos dentro de comentários do sistema */
+  .dark .from-blue-50 .text-gray-800,
+  .dark .from-blue-50 p {
+    color: #dbeafe !important; /* Texto claro para azul */
+  }
+
+  /* Bordas */
+  .dark .border-gray-200 {
+    border-color: #4b5563 !important;
+  }
+
+  /* Elementos azuis */
+  .dark .bg-blue-50 {
+    background-color: #1e3a8a !important;
+  }
+  
+  .dark .text-blue-800,
+  .dark .text-blue-700 {
+    color: #93c5fd !important;
+  }
+
+  /* ========== FORMULÁRIOS NO MODO ESCURO ========== */
+  
+  /* Inputs de data e texto */
+  .dark input[type="date"],
+  .dark input[type="text"],
+  .dark input[type="email"],
+  .dark input[type="password"],
+  .dark textarea {
+    background-color: #374151 !important; /* Fundo escuro */
+    color: #f9fafb !important; /* Texto claro */
+    border-color: #4b5563 !important; /* Borda escura */
+  }
+  
+  .dark input[type="date"]:focus,
+  .dark input[type="text"]:focus,
+  .dark input[type="email"]:focus,
+  .dark input[type="password"]:focus,
+  .dark textarea:focus {
+    border-color: #6b7280 !important; /* Borda mais clara no foco */
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1) !important;
+  }
+
+  /* Labels dos filtros */
+  .dark label {
+    color: #e5e7eb !important; /* Texto claro para labels */
+  }
+
+  /* Selects (Radix UI) */
+  .dark [data-radix-select-trigger] {
+    background-color: #374151 !important;
+    color: #f9fafb !important;
+    border-color: #4b5563 !important;
+  }
+  
+  .dark [data-radix-select-content] {
+    background-color: #374151 !important;
+    border-color: #4b5563 !important;
+  }
+  
+  .dark [data-radix-select-item] {
+    color: #f9fafb !important;
+  }
+  
+  .dark [data-radix-select-item]:hover {
+    background-color: #4b5563 !important;
+  }
+
+  /* ========== MONITORAMENTO SLA NO MODO ESCURO ========== */
+  
+  /* Cards de métricas SLA */
+  .dark .bg-gradient-to-br {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%) !important;
+  }
+  
+  /* BOTÕES DE FILTRO SLA NO MODO ESCURO */
+  .dark .bg-slate-100 {
+    background-color: #374151 !important; /* Slate escuro */
+  }
+  
+  .dark .text-slate-700 {
+    color: #e2e8f0 !important; /* Slate claro */
+  }
+  
+  .dark .bg-red-100 {
+    background-color: #7f1d1d !important; /* Vermelho escuro */
+  }
+  
+  .dark .text-red-700 {
+    color: #fca5a5 !important; /* Vermelho claro */
+  }
+  
+  .dark .bg-yellow-100 {
+    background-color: #92400e !important; /* Amarelo escuro */
+  }
+  
+  .dark .text-yellow-700 {
+    color: #fde047 !important; /* Amarelo claro */
+  }
+  
+  /* Badges de status SLA */
+  .dark .bg-red-50 {
+    background-color: #7f1d1d !important; /* Vermelho escuro */
+  }
+  
+  .dark .bg-red-50 .text-red-600,
+  .dark .text-red-600 {
+    color: #fca5a5 !important; /* Vermelho claro */
+  }
+  
+  .dark .bg-orange-50 {
+    background-color: #9a3412 !important; /* Laranja escuro */
+  }
+  
+  .dark .bg-orange-50 .text-orange-600,
+  .dark .text-orange-600 {
+    color: #fed7aa !important; /* Laranja claro */
+  }
+  
+  .dark .bg-green-50:not(.bg-white .bg-green-50) {
+    background-color: #14532d !important; /* Verde escuro */
+  }
+  
+  .dark .bg-green-50:not(.bg-white .bg-green-50) .text-green-600,
+  .dark .text-green-600:not(.bg-white .text-green-600) {
+    color: #bbf7d0 !important; /* Verde claro */
+  }
+  
+  .dark .bg-blue-50:not(.bg-white .bg-blue-50) {
+    background-color: #1e3a8a !important; /* Azul escuro */
+  }
+  
+  .dark .bg-blue-50:not(.bg-white .bg-blue-50) .text-blue-600,
+  .dark .text-blue-600:not(.bg-white .text-blue-600) {
+    color: #bfdbfe !important; /* Azul claro */
+  }
+  
+  /* Textos em elementos específicos do SLA */
+  .dark .text-red-700 {
+    color: #f87171 !important; /* Vermelho médio */
+  }
+  
+  .dark .text-orange-700 {
+    color: #fb923c !important; /* Laranja médio */
+  }
+  
+  .dark .text-green-700 {
+    color: #4ade80 !important; /* Verde médio */
+  }
+  
+  .dark .text-blue-700 {
+    color: #60a5fa !important; /* Azul médio */
+  }
+  
+  /* Progress bars no SLA */
+  .dark .bg-red-500 {
+    background-color: #dc2626 !important; /* Progresso vermelho */
+  }
+  
+  .dark .bg-orange-500 {
+    background-color: #ea580c !important; /* Progresso laranja */
+  }
+  
+  .dark .bg-green-500 {
+    background-color: #16a34a !important; /* Progresso verde */
+  }
+  
+  .dark .bg-blue-500 {
+    background-color: #2563eb !important; /* Progresso azul */
+  }
+
+  /* CARDS DE TICKETS SLA NO MODO ESCURO */
+  .dark .bg-slate-750 {
+    background-color: #334155 !important; /* Slate intermediário */
+  }
+  
+  .dark .bg-yellow-950\/20 {
+    background-color: rgba(133, 77, 14, 0.2) !important; /* Amarelo muito escuro transparente */
+  }
+  
+  .dark .border-yellow-800 {
+    border-color: #92400e !important; /* Borda amarela escura */
+  }
+  
+  .dark .bg-red-950\/20 {
+    background-color: rgba(127, 29, 29, 0.2) !important; /* Vermelho muito escuro transparente */
+  }
+  
+  .dark .border-red-800 {
+    border-color: #991b1b !important; /* Borda vermelha escura */
+  }
+
+  /* BADGES DE PRIORIDADE NOS TICKETS */
+  .dark .bg-red-900\/30 {
+    background-color: rgba(127, 29, 29, 0.3) !important;
+  }
+  
+  .dark .text-red-300 {
+    color: #fca5a5 !important;
+  }
+  
+  .dark .bg-orange-900\/30 {
+    background-color: rgba(154, 52, 18, 0.3) !important;
+  }
+  
+  .dark .text-orange-300 {
+    color: #fed7aa !important;
+  }
+  
+  .dark .bg-yellow-900\/30 {
+    background-color: rgba(146, 64, 14, 0.3) !important;
+  }
+  
+  .dark .text-yellow-300 {
+    color: #fde047 !important;
+  }
+
+  /* BOTÕES DE FILTRO - FORÇAR VISIBILIDADE MÁXIMA */
+  .dark button.bg-slate-100 {
+    background-color: #1f2937 !important; /* Mais escuro */
+    color: #f9fafb !important; /* Branco quase puro */
+    border: 1px solid #374151 !important; /* Borda visível */
+  }
+  
+  .dark button.bg-red-100 {
+    background-color: #7f1d1d !important; /* Vermelho escuro */
+    color: #fef2f2 !important; /* Branco com tom vermelho */
+    border: 1px solid #dc2626 !important; /* Borda vermelha */
+  }
+  
+  .dark button.bg-yellow-100 {
+    background-color: #92400e !important; /* Amarelo escuro */
+    color: #fffbeb !important; /* Branco com tom amarelo */
+    border: 1px solid #d97706 !important; /* Borda amarela */
+  }
+
+  /* TEXTOS NOS CARDS DE TICKETS - FORÇAR ALTA VISIBILIDADE */
+  .dark .text-slate-800,
+  .dark .text-slate-900,
+  .dark .text-gray-800,
+  .dark .text-gray-900 {
+    color: #f1f5f9 !important; /* Branco acinzentado */
+  }
+
+  .dark .text-slate-500,
+  .dark .text-slate-600,
+  .dark .text-gray-500,
+  .dark .text-gray-600 {
+    color: #cbd5e1 !important; /* Cinza claro */
+  }
+
+  /* TEXTOS ESPECÍFICOS EM FUNDOS COLORIDOS */
+  .dark .bg-red-50 .text-slate-600,
+  .dark .bg-red-950\/20 .text-slate-600,
+  .dark .bg-yellow-50 .text-slate-600,
+  .dark .bg-yellow-950\/20 .text-slate-600 {
+    color: #e2e8f0 !important; /* Forçar texto claro */
+  }
+
+  /* CORREÇÃO CRÍTICA: BADGES DE STATUS E PRIORIDADE NO MODAL (estilos inline) */
+  /* LOCALIZAÇÃO EXATA: linhas 535-540 do TicketDetailModal.tsx */
+  .dark [data-radix-dialog-content] .flex.items-center.justify-between .flex.items-center.space-x-3 > span[style] {
+    background-color: #1f2937 !important; /* Fundo escuro padrão */
+    color: #ffffff !important; /* Texto branco puro */
+    border: 1px solid #374151 !important; /* Borda visível */
+  }
+  
+  /* SUPER AGRESSIVO - QUALQUER BADGE COM STYLE INLINE NO MODAL */
+  .dark [data-radix-dialog-content] span[style*="backgroundColor"],
+  .dark [data-radix-dialog-content] span[style*="background-color"] {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border: 1px solid #374151 !important;
+  }
+
+  /* CORES ESPECÍFICAS PARA CADA TIPO DE BADGE */
+  /* BADGES VERMELHOS/CRÍTICOS - MAIS ESPECÍFICO PARA O MODAL */
+  .dark [data-radix-dialog-content] span[style*="#DC2626"],
+  .dark [data-radix-dialog-content] span[style*="#dc2626"],
+  .dark [data-radix-dialog-content] span[style*="#B91C1C"],
+  .dark [data-radix-dialog-content] span[style*="#b91c1c"],
+  .dark [data-radix-dialog-content] span[style*="rgb(220, 38, 38)"],
+  .dark [data-radix-dialog-content] span[style*="rgb(185, 28, 28)"],
+  .dark .space-x-3 > [style*="#DC2626"],
+  .dark .space-x-3 > [style*="#dc2626"],
+  .dark .space-x-3 > [style*="#B91C1C"],
+  .dark .space-x-3 > [style*="#b91c1c"],
+  .dark .space-x-3 > [style*="rgb(220, 38, 38)"],
+  .dark .space-x-3 > [style*="rgb(185, 28, 28)"] {
+    background-color: #991b1b !important; /* Vermelho escuro visível */
+    color: #ffffff !important; /* BRANCO PURO */
+    border: 1px solid #dc2626 !important;
+  }
+
+  /* BADGES LARANJAS - CORREÇÃO TOTAL COM FOCO NO MODAL */
+  .dark [data-radix-dialog-content] span[style*="#EA580C"],
+  .dark [data-radix-dialog-content] span[style*="#ea580c"],
+  .dark [data-radix-dialog-content] span[style*="#D97706"],
+  .dark [data-radix-dialog-content] span[style*="#d97706"],
+  .dark [data-radix-dialog-content] span[style*="#F97316"],
+  .dark [data-radix-dialog-content] span[style*="#f97316"],
+  .dark [data-radix-dialog-content] span[style*="#FB923C"],
+  .dark [data-radix-dialog-content] span[style*="#fb923c"],
+  .dark [data-radix-dialog-content] span[style*="rgb(234, 88, 12)"],
+  .dark [data-radix-dialog-content] span[style*="rgb(217, 119, 6)"],
+  .dark [data-radix-dialog-content] span[style*="rgb(249, 115, 22)"],
+  .dark [data-radix-dialog-content] span[style*="rgb(251, 146, 60)"],
+  .dark [data-radix-dialog-content] span[style*="orange"],
+  .dark .space-x-3 > [style*="#EA580C"],
+  .dark .space-x-3 > [style*="#ea580c"],
+  .dark .space-x-3 > [style*="#D97706"],
+  .dark .space-x-3 > [style*="#d97706"],
+  .dark .space-x-3 > [style*="#F97316"],
+  .dark .space-x-3 > [style*="#f97316"],
+  .dark .space-x-3 > [style*="#FB923C"],
+  .dark .space-x-3 > [style*="#fb923c"],
+  .dark .space-x-3 > [style*="rgb(234, 88, 12)"],
+  .dark .space-x-3 > [style*="rgb(217, 119, 6)"],
+  .dark .space-x-3 > [style*="rgb(249, 115, 22)"],
+  .dark .space-x-3 > [style*="rgb(251, 146, 60)"],
+  .dark .space-x-3 > [style*="orange"],
+  .dark .space-x-3 > span[style*="orange"] {
+    background-color: #c2410c !important; /* Laranja escuro visível */
+    color: #ffffff !important; /* TEXTO BRANCO PURO */
+    border: 1px solid #ea580c !important;
+  }
+
+  /* Badges amarelos - CORREÇÃO TOTAL */
+  .dark .space-x-3 > [style*="#CA8A04"],
+  .dark .space-x-3 > [style*="#ca8a04"],
+  .dark .space-x-3 > [style*="#92400E"],
+  .dark .space-x-3 > [style*="#92400e"],
+  .dark .space-x-3 > [style*="#EAB308"],
+  .dark .space-x-3 > [style*="#eab308"],
+  .dark .space-x-3 > [style*="rgb(202, 138, 4)"],
+  .dark .space-x-3 > [style*="rgb(146, 64, 14)"],
+  .dark .space-x-3 > [style*="rgb(234, 179, 8)"] {
+    background-color: #a16207 !important; /* Amarelo escuro visível */
+    color: #ffffff !important; /* TEXTO BRANCO PURO */
+    border: 1px solid #ca8a04 !important;
+  }
+  
+  /* FORÇA AINDA MAIS - QUALQUER BADGE COM FUNDO AMARELO */
+  .dark .space-x-3 > [style*="yellow"],
+  .dark .space-x-3 > span[style*="yellow"] {
+    background-color: #a16207 !important;
+    color: #ffffff !important; /* BRANCO TOTAL */
+    border: 1px solid #ca8a04 !important;
+  }
+
+  /* Badges verdes */
+  .dark .space-x-3 > [style*="#16A34A"],
+  .dark .space-x-3 > [style*="#16a34a"],
+  .dark .space-x-3 > [style*="#059669"],
+  .dark .space-x-3 > [style*="rgb(22, 163, 74)"],
+  .dark .space-x-3 > [style*="rgb(5, 150, 105)"] {
+    background-color: #15803d !important; /* Verde escuro visível */
+    color: #f0fdf4 !important; /* Branco com tom verde */
+    border: 1px solid #16a34a !important;
+  }
+
+  /* Badges azuis */
+  .dark .space-x-3 > [style*="#2563EB"],
+  .dark .space-x-3 > [style*="#2563eb"],
+  .dark .space-x-3 > [style*="#1D4ED8"],
+  .dark .space-x-3 > [style*="#1d4ed8"],
+  .dark .space-x-3 > [style*="rgb(37, 99, 235)"],
+  .dark .space-x-3 > [style*="rgb(29, 78, 216)"] {
+    background-color: #1e40af !important; /* Azul escuro visível */
+    color: #eff6ff !important; /* Branco com tom azul */
+    border: 1px solid #2563eb !important;
+  }
+
+  /* CORREÇÃO MODAL: ALTURA E SCROLL */
+  .dark [data-radix-dialog-content] {
+    max-height: 95vh !important; /* Mais altura disponível */
+    overflow-y: auto !important; /* Scroll sempre disponível */
+  }
+
+  /* LAYOUT DAS INFORMAÇÕES PRINCIPAIS */
+  .dark .space-y-6 > div:first-child {
+    min-height: auto !important; /* Não forçar altura mínima */
+    overflow: visible !important; /* Mostrar todo conteúdo */
+  }
+
+  /* CORREÇÃO PARA CARDS DE INFORMAÇÕES PRINCIPAIS */
+  .dark .grid-cols-1.md\:grid-cols-3 {
+    gap: 1rem !important; /* Garantir espaçamento */
+  }
+
+  .dark .grid-cols-1.md\:grid-cols-3 .space-y-2,
+  .dark .grid-cols-1.md\:grid-cols-3 .space-y-3 {
+    overflow: visible !important;
+    word-wrap: break-word !important;
+  }
+
+  /* FORÇA NUCLEAR - ÚLTIMO RECURSO PARA TODOS OS BADGES NO MODAL */
+  .dark [data-radix-dialog-content] .inline-flex.items-center.rounded-full.border.px-2\.5.py-0\.5.text-xs,
+  .dark [data-radix-dialog-content] .inline-flex.items-center.rounded-md.border.px-2\.5.py-0\.5.text-xs,
+  .dark [data-radix-dialog-content] span[class*="inline-flex"][style],
+  .dark [data-radix-dialog-content] [role="status"][style] {
+    background-color: #374151 !important;
+    color: #ffffff !important;
+    border-color: #6b7280 !important;
+  }
+}

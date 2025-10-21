@@ -1,0 +1,443 @@
+
+curl -k -X POST https://127.0.0.1/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@empresa.com","password":"Opus@123"}'
+[PM2] Applying action restartProcessId on app [ticketflow](ids: [ 0 ])
+[PM2] [ticketflow](0) ✓
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 0  │ ticketflow         │ fork     │ 2    │ online    │ 0%       │ 17.9mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+[TAILING] Tailing last 100 lines for [ticketflow] process (change the value with --lines option)
+/home/opus/ticketflow/ticketpro1234/logs/ticketflow-error.log last 100 lines:
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _closeMessage: <Buffer >,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _closeTimer: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _errorEmitted: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _extensions: {},
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _paused: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _protocol: '',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _readyState: 3,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _receiver: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _sender: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _socket: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _bufferedAmount: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _isServer: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _redirects: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _autoPong: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _url: 'wss://192.168.13.80/v2',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     _req: ClientRequest {
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _events: [Object: null prototype],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _eventsCount: 4,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _maxListeners: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       outputData: [],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       outputSize: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       writable: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       destroyed: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _last: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       chunkedEncoding: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       shouldKeepAlive: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       maxRequestsOnConnectionReached: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _defaultKeepAlive: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       useChunkedEncodingByDefault: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       sendDate: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _removedConnection: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _removedContLen: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _removedTE: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       strictContentLength: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _contentLength: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _hasBody: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _trailer: '',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       finished: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _headerSent: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _closed: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _header: 'GET /v2 HTTP/1.1\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Sec-WebSocket-Version: 13\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Sec-WebSocket-Key: eSWs6Nz2aoN5GNVKlicVdw==\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Connection: Upgrade\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Upgrade: websocket\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         'Host: 192.168.13.80\r\n' +
+0|ticketfl | 2025-10-16 17:24:52 -03:00:         '\r\n',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _keepAliveTimeout: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _onPendingData: [Function: nop],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       agent: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       socketPath: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       method: 'GET',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       maxHeaderSize: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       insecureHTTPParser: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       joinDuplicateHeaders: undefined,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       path: '/v2',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       _ended: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       res: [IncomingMessage],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       aborted: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       timeoutCb: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       upgradeOrConnect: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       parser: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       maxHeadersCount: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       reusedSocket: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       host: '192.168.13.80',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       protocol: 'https:',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(shapeMode)]: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kCapture)]: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kBytesWritten)]: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kNeedDrain)]: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(corked)]: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kChunkedBuffer)]: [],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kChunkedLength)]: 0,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kSocket)]: [TLSSocket],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kOutHeaders)]: [Object: null prototype],
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(errored)]: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kHighWaterMark)]: 65536,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kRejectNonStandardBodyWrites)]: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kUniqueHeaders)]: null,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kAborted)]: true,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       [Symbol(kError)]: undefined
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     },
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     [Symbol(shapeMode)]: false,
+0|ticketfl | 2025-10-16 17:24:52 -03:00:     [Symbol(kCapture)]: false
+0|ticketfl | 2025-10-16 17:24:52 -03:00:   },
+0|ticketfl | 2025-10-16 17:24:52 -03:00:   [Symbol(kType)]: 'error',
+0|ticketfl | 2025-10-16 17:24:52 -03:00:   [Symbol(kError)]: Error: Unexpected server response: 200
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at ClientRequest.<anonymous> (/home/opus/ticketflow/ticketpro1234/node_modules/ws/lib/websocket.js:913:7)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at ClientRequest.emit (node:events:519:28)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at HTTPParser.parserOnIncomingClient (node:_http_client:716:27)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at HTTPParser.parserOnHeadersComplete (node:_http_common:117:17)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at TLSSocket.socketOnData (node:_http_client:558:22)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at TLSSocket.emit (node:events:519:28)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at addChunk (node:internal/streams/readable:561:12)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at Readable.push (node:internal/streams/readable:392:5)
+0|ticketfl | 2025-10-16 17:24:52 -03:00:       at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23),
+0|ticketfl | 2025-10-16 17:24:52 -03:00:   [Symbol(kMessage)]: 'Unexpected server response: 200'
+0|ticketfl | 2025-10-16 17:24:52 -03:00: }
+
+/home/opus/ticketflow/ticketpro1234/logs/ticketflow-out.log last 100 lines:
+0|ticketfl | 2025-10-16 16:20:59 -03:00: 4:20:59 PM [express] POST /api/auth/login 500 in 7ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:47:16 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 16:47:16 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 16:47:16 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 16:47:16 -03:00: 4:47:16 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 16:47:39 -03:00: 4:47:39 PM [express] POST /api/auth/login 500 in 159ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:48:27 -03:00: 4:48:27 PM [express] POST /api/auth/login 500 in 10ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:51:13 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 16:51:13 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 16:51:13 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 16:51:13 -03:00: 4:51:13 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:24:25 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 17:24:25 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 17:24:25 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 17:24:25 -03:00: 5:24:25 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:24:31 -03:00: 5:24:31 PM [express] POST /api/auth/login 500 in 67ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 17:24:52 -03:00: 5:24:52 PM [express] POST /api/auth/login 500 in 18ms :: {"message":"Erro interno do servidor"}
+
+0|ticketflow  | 2025-10-16 17:30:34 -03:00: SENDGRID_API_KEY environment variable not set. Email functionality will be disabled.
+0|ticketflow  | 2025-10-16 17:30:34 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketflow  | 2025-10-16 17:30:34 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketflow  | 2025-10-16 17:30:34 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketflow  | 2025-10-16 17:30:34 -03:00: 5:30:34 PM [express] serving on port 3011 with WebSocket support
+0|ticketflow  | 2025-10-16 17:31:47 -03:00: (node:80755) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+0|ticketflow  | 2025-10-16 17:31:47 -03:00: (Use `node --trace-warnings ...` to show where the warning was created)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00: Login error: ErrorEvent {
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:   [Symbol(kTarget)]: WebSocket {
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _events: [Object: null prototype] {
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       error: [Function],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       message: [Function],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       close: [Function],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       open: [Function]
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     },
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _eventsCount: 4,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _maxListeners: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _binaryType: 'arraybuffer',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _closeCode: 1006,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _closeFrameReceived: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _closeFrameSent: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _closeMessage: <Buffer >,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _closeTimer: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _errorEmitted: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _extensions: {},
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _paused: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _protocol: '',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _readyState: 3,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _receiver: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _sender: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _socket: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _bufferedAmount: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _isServer: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _redirects: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _autoPong: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _url: 'wss://192.168.13.80/v2',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     _req: ClientRequest {
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _events: [Object: null prototype],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _eventsCount: 4,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _maxListeners: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       outputData: [],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       outputSize: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       writable: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       destroyed: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _last: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       chunkedEncoding: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       shouldKeepAlive: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       maxRequestsOnConnectionReached: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _defaultKeepAlive: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       useChunkedEncodingByDefault: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       sendDate: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _removedConnection: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _removedContLen: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _removedTE: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       strictContentLength: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _contentLength: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _hasBody: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _trailer: '',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       finished: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _headerSent: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _closed: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _header: 'GET /v2 HTTP/1.1\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Sec-WebSocket-Version: 13\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Sec-WebSocket-Key: 2vVQ6WFg55twN9f7IdmjmA==\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Connection: Upgrade\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Upgrade: websocket\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         'Host: 192.168.13.80\r\n' +
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:         '\r\n',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _keepAliveTimeout: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _onPendingData: [Function: nop],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       agent: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       socketPath: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       method: 'GET',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       maxHeaderSize: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       insecureHTTPParser: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       joinDuplicateHeaders: undefined,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       path: '/v2',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       _ended: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       res: [IncomingMessage],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       aborted: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       timeoutCb: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       upgradeOrConnect: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       parser: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       maxHeadersCount: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       reusedSocket: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       host: '192.168.13.80',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       protocol: 'https:',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(shapeMode)]: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kCapture)]: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kBytesWritten)]: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kNeedDrain)]: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(corked)]: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kChunkedBuffer)]: [],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kChunkedLength)]: 0,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kSocket)]: [TLSSocket],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kOutHeaders)]: [Object: null prototype],
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(errored)]: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kHighWaterMark)]: 65536,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kRejectNonStandardBodyWrites)]: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kUniqueHeaders)]: null,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kAborted)]: true,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       [Symbol(kError)]: undefined
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     },
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     [Symbol(shapeMode)]: false,
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:     [Symbol(kCapture)]: false
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:   },
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:   [Symbol(kType)]: 'error',
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:   [Symbol(kError)]: Error: Unexpected server response: 200
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at ClientRequest.<anonymous> (/home/opus/ticketflow/ticketpro1234/node_modules/ws/lib/websocket.js:913:7)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at ClientRequest.emit (node:events:519:28)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at HTTPParser.parserOnIncomingClient (node:_http_client:716:27)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at HTTPParser.parserOnHeadersComplete (node:_http_common:117:17)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at TLSSocket.socketOnData (node:_http_client:558:22)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at TLSSocket.emit (node:events:519:28)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at addChunk (node:internal/streams/readable:561:12)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at Readable.push (node:internal/streams/readable:392:5)
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:       at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23),
+0|ticketflow  | 2025-10-16 17:31:47 -03:00:   [Symbol(kMessage)]: 'Unexpected server response: 200'
+0|ticketflow  | 2025-10-16 17:31:47 -03:00: }
+0|ticketflow  | 2025-10-16 17:31:47 -03:00: 5:31:47 PM [express] POST /api/auth/login 500 in 143ms :: {"message":"Erro interno do servidor"}
+^C
+{"message":"Erro interno do servidor"}opus@opus-virtuacd /home/opus/ticketflow/ticketpro1234cd /home/opus/ticketflow/ticketpro1234
+
+# Localiza o arquivo que loga "Login error"
+grep -RIn --exclude-dir=public "Login error" dist
+dist/chunk-EUWAWVZM.js:191:    console.error("Login error:", error);
+opus@opus-virtual-machine:~/ticketflow/ticketpro1234$ cd /home/opus/ticketflow/ticketpro1234
+
+# backup do dist
+cp -a dist dist.bak.$(date +%s)
+
+# (opcional) confirmar onde está o construtor WebSocket dentro do arquivo
+grep -nE "new[[:space:]]+WebSocket\(|from ['\"]ws['\"]" dist/chunk-EUWAWVZM.js
+
+# sobrescreve SEMPRE o 1º argumento do construtor WebSocket por nossa URL local
+sed -i -E 's#new WebSocket\(\s*[^,)]*#new WebSocket((process.env.WEBSOCKET_URL||process.env.WS_INTERNAL_URL||"ws://127.0.0.1:3011/v2")#g' dist/chunk-EUWAWVZM.js
+opus@opus-virtual-machine:~/ticketflow/ticketpro1234$ pm2 restart ticketflow --update-env
+pm2 env 0 | grep -E 'WEBSOCKET_URL|WS_INTERNAL_URL|PUBLIC_PROTOCOL|FORCE_WSS_HOST'
+[PM2] Applying action restartProcessId on app [ticketflow](ids: [ 0 ])
+[PM2] [ticketflow](0) ✓
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 0  │ ticketflow         │ fork     │ 3    │ online    │ 0%       │ 16.6mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+WS_INTERNAL_URL: ws://127.0.0.1:3011/v2
+WEBSOCKET_URL: ws://127.0.0.1:3011/v2
+FORCE_WSS_HOST:
+PUBLIC_PROTOCOL: http
+opus@opus-virtual-machine:~/ticketflow/ticketpro1234$ # login
+curl -k -X POST https://127.0.0.1/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@empresa.com","password":"Opus@123"}'
+
+# logs — NÃO deve mais aparecer _url: 'wss://192.168.13.80/v2' nem 'wss://127.0.0.1/v2'
+pm2 logs ticketflow --lines 120
+{"message":"Erro interno do servidor"}[TAILING] Tailing last 120 lines for [ticketflow] process (change the value with --lines option)
+/home/opus/ticketflow/ticketpro1234/logs/ticketflow-error.log last 120 lines:
+0|ticketfl | 2025-10-16 17:37:13 -03:00:       at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23),
+0|ticketfl | 2025-10-16 17:37:13 -03:00:   [Symbol(kMessage)]: 'Unexpected server response: 200'
+0|ticketfl | 2025-10-16 17:37:13 -03:00: }
+0|ticketfl | 2025-10-16 17:40:12 -03:00: SENDGRID_API_KEY environment variable not set. Email functionality will be disabled.
+0|ticketfl | 2025-10-16 17:40:23 -03:00: (node:80945) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+0|ticketfl | 2025-10-16 17:40:23 -03:00: (Use `node --trace-warnings ...` to show where the warning was created)
+0|ticketfl | 2025-10-16 17:40:23 -03:00: Login error: ErrorEvent {
+0|ticketfl | 2025-10-16 17:40:23 -03:00:   [Symbol(kTarget)]: WebSocket {
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _events: [Object: null prototype] {
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       error: [Function],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       message: [Function],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       close: [Function],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       open: [Function]
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     },
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _eventsCount: 4,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _maxListeners: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _binaryType: 'arraybuffer',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _closeCode: 1006,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _closeFrameReceived: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _closeFrameSent: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _closeMessage: <Buffer >,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _closeTimer: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _errorEmitted: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _extensions: {},
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _paused: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _protocol: '',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _readyState: 3,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _receiver: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _sender: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _socket: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _bufferedAmount: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _isServer: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _redirects: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _autoPong: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _url: 'wss://192.168.13.80/v2',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     _req: ClientRequest {
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _events: [Object: null prototype],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _eventsCount: 4,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _maxListeners: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       outputData: [],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       outputSize: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       writable: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       destroyed: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _last: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       chunkedEncoding: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       shouldKeepAlive: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       maxRequestsOnConnectionReached: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _defaultKeepAlive: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       useChunkedEncodingByDefault: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       sendDate: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _removedConnection: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _removedContLen: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _removedTE: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       strictContentLength: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _contentLength: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _hasBody: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _trailer: '',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       finished: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _headerSent: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _closed: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _header: 'GET /v2 HTTP/1.1\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Sec-WebSocket-Version: 13\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Sec-WebSocket-Key: PlEJ9k1tOhsGASfxDXReOA==\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Connection: Upgrade\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Upgrade: websocket\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         'Host: 192.168.13.80\r\n' +
+0|ticketfl | 2025-10-16 17:40:23 -03:00:         '\r\n',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _keepAliveTimeout: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _onPendingData: [Function: nop],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       agent: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       socketPath: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       method: 'GET',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       maxHeaderSize: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       insecureHTTPParser: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       joinDuplicateHeaders: undefined,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       path: '/v2',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       _ended: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       res: [IncomingMessage],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       aborted: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       timeoutCb: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       upgradeOrConnect: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       parser: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       maxHeadersCount: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       reusedSocket: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       host: '192.168.13.80',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       protocol: 'https:',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(shapeMode)]: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kCapture)]: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kBytesWritten)]: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kNeedDrain)]: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(corked)]: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kChunkedBuffer)]: [],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kChunkedLength)]: 0,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kSocket)]: [TLSSocket],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kOutHeaders)]: [Object: null prototype],
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(errored)]: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kHighWaterMark)]: 65536,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kRejectNonStandardBodyWrites)]: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kUniqueHeaders)]: null,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kAborted)]: true,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       [Symbol(kError)]: undefined
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     },
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     [Symbol(shapeMode)]: false,
+0|ticketfl | 2025-10-16 17:40:23 -03:00:     [Symbol(kCapture)]: false
+0|ticketfl | 2025-10-16 17:40:23 -03:00:   },
+0|ticketfl | 2025-10-16 17:40:23 -03:00:   [Symbol(kType)]: 'error',
+0|ticketfl | 2025-10-16 17:40:23 -03:00:   [Symbol(kError)]: Error: Unexpected server response: 200
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at ClientRequest.<anonymous> (/home/opus/ticketflow/ticketpro1234/node_modules/ws/lib/websocket.js:913:7)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at ClientRequest.emit (node:events:519:28)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at HTTPParser.parserOnIncomingClient (node:_http_client:716:27)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at HTTPParser.parserOnHeadersComplete (node:_http_common:117:17)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at TLSSocket.socketOnData (node:_http_client:558:22)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at TLSSocket.emit (node:events:519:28)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at addChunk (node:internal/streams/readable:561:12)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at Readable.push (node:internal/streams/readable:392:5)
+0|ticketfl | 2025-10-16 17:40:23 -03:00:       at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23),
+0|ticketfl | 2025-10-16 17:40:23 -03:00:   [Symbol(kMessage)]: 'Unexpected server response: 200'
+0|ticketfl | 2025-10-16 17:40:23 -03:00: }
+
+/home/opus/ticketflow/ticketpro1234/logs/ticketflow-out.log last 120 lines:
+0|ticketfl | 2025-10-16 16:20:59 -03:00: 4:20:59 PM [express] POST /api/auth/login 500 in 7ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:47:16 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 16:47:16 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 16:47:16 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 16:47:16 -03:00: 4:47:16 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 16:47:39 -03:00: 4:47:39 PM [express] POST /api/auth/login 500 in 159ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:48:27 -03:00: 4:48:27 PM [express] POST /api/auth/login 500 in 10ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 16:51:13 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 16:51:13 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 16:51:13 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 16:51:13 -03:00: 4:51:13 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:24:25 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 17:24:25 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 17:24:25 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 17:24:25 -03:00: 5:24:25 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:24:31 -03:00: 5:24:31 PM [express] POST /api/auth/login 500 in 67ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 17:24:52 -03:00: 5:24:52 PM [express] POST /api/auth/login 500 in 18ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 17:30:34 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 17:30:34 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 17:30:34 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 17:30:34 -03:00: 5:30:34 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:31:47 -03:00: 5:31:47 PM [express] POST /api/auth/login 500 in 143ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 17:37:13 -03:00: 5:37:13 PM [express] POST /api/auth/login 500 in 10ms :: {"message":"Erro interno do servidor"}
+0|ticketfl | 2025-10-16 17:40:12 -03:00: Microsoft Graph credentials not found. Email will use SendGrid if available.
+0|ticketfl | 2025-10-16 17:40:12 -03:00: ✅ WebSocket server iniciado em /v2
+0|ticketfl | 2025-10-16 17:40:12 -03:00: 📁 Servindo arquivos estáticos de: /home/opus/ticketflow/ticketpro1234/dist/public
+0|ticketfl | 2025-10-16 17:40:12 -03:00: 5:40:12 PM [express] serving on port 3011 with WebSocket support
+0|ticketfl | 2025-10-16 17:40:23 -03:00: 5:40:23 PM [express] POST /api/auth/login 500 in 69ms :: {"message":"Erro interno do servidor"}

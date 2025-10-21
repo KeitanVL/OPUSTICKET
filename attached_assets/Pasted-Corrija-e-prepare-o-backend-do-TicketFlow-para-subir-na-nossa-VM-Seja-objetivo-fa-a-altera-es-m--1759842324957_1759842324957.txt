@@ -1,0 +1,110 @@
+Corrija e prepare o backend do TicketFlow para subir na nossa VM. Seja objetivo — faça alterações mínimas e testáveis. Aqui estão os dados do servidor de produção e as regras:
+
+INFORMAÇÕES DO SERVIDOR (use exatamente estes valores):
+- DOMÍNIO público: ticketflow.grupoopus.com
+- BACKEND (upstream no nginx): 127.0.0.1:3011
+- PORTA do app: 3011
+- WS PATH: /v2
+- PM2 app name: ticketflow
+
+Objetivos:
+1. Eliminar qualquer hardcode `wss://127.0.0.1` no projeto (client e server/build).
+2. Corrigir o erro `ReferenceError: require is not defined` em `preload-ws.js` (arquivo atualmente ESM).
+3. Garantir que o backend use variáveis de ambiente para WS e tenha um fallback seguro:
+   - WS_URL, WEBSOCKET_URL, VITE_WS_URL, FORCE_WSS_HOST, WS_INTERNAL_URL, WS_PATH, WS_TLS_INSECURE.
+   - Defaults: 
+     - FORCE_WSS_HOST = ticketflow.grupoopus.com
+     - WS_PATH = /v2
+     - WS_URL/WEBSOCKET_URL/VITE_WS_URL default => wss://ticketflow.grupoopus.com/v2
+     - WS_INTERNAL_URL default => ws://127.0.0.1:3011/v2
+4. Ajustar a inicialização para **não** tentar `wss://127.0.0.1` nunca. Preferência de construção do URL:
+   - Se `WS_INTERNAL_URL` estiver definido → usar ele (ex: ws://127.0.0.1:3011/v2)
+   - Senão usar `ws(s)://<FORCE_WSS_HOST><WS_PATH>` (usar protocolo wss se PUBLIC_PROTOCOL=https)
+5. Corrigir preload-ws.js (linha 1). Em ESM `require` não existe — troque para:
+   ```js
+   // em topo de preload-ws.js (ESM-safe)
+   import { createRequire } from 'module';
+   const require = createRequire(import.meta.url);
+Ou adapte o arquivo para usar import/createRequire conforme acima.
+6. No bundle (dist/index.js) — faça um passo automático: substituir todas ocorrências de
+
+wss://127.0.0.1 → wss://ticketflow.grupoopus.com
+
+127.0.0.1 usadas como host em WS → ticketflow.grupoopus.com só no código público.
+Mas NÃO remova o WS_INTERNAL_URL lógico: o código deve preferir WS_INTERNAL_URL (ws://127.0.0.1:3011/v2) quando disponível.
+
+Garantir compatibilidade do servidor com pm2:
+
+Forneça ecosystem.config.cjs com envs padrão:
+
+ini
+Copiar código
+PORT=3011
+DATABASE_URL=postgresql://ticketflow:Master12.com.br1@127.0.0.1:5432/ticketflow?sslmode=disable
+WS_INTERNAL_URL=ws://127.0.0.1:3011/v2
+VITE_WS_URL=wss://ticketflow.grupoopus.com/v2
+WEBSOCKET_URL=wss://ticketflow.grupoopus.com/v2
+FORCE_WSS_HOST=ticketflow.grupoopus.com
+WS_PATH=/v2
+PUBLIC_PROTOCOL=https
+WS_TLS_INSECURE=0
+SESSION_SECRET=Opus@Ticketflow_Sess#2025!
+JWT_SECRET=Opus@JWT_Ticketflow#2025!
+Adicionar rota de health:
+
+GET /api/health → {"ok":true}
+
+e garantir que GET /v2 responde upgrade 101 quando feito por WebSocket (usar ws lib).
+
+Corrigir dist/servidor para fallback SPA:
+
+js
+Copiar código
+app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'dist', 'index.html')));
+Testes automáticos (na máquina do Replit) — rode e verifique:
+
+npm ci ou npm install
+
+npm run build
+
+node dist/index.js (start local)
+
+curl -i http://127.0.0.1:3011/api/health → HTTP 200 {"ok":true}
+
+# testar ws server upgrade
+
+nginx
+Copiar código
+# do lado servidor (wscat ou node):
+wscat -c ws://127.0.0.1:3011/v2
+Deve conectar (server responde 101 switching protocols).
+
+Remova/pare de gerar wss://127.0.0.1 em runtime — se não for possível ligar WS local com TLS, use WS_INTERNAL_URL=ws://127.0.0.1:3011/v2 para conexões internas e WEBSOCKET_URL para frontend.
+
+Entregáveis (no repo do Replit):
+
+Código atualizado (commit), corrigido e testado:
+
+preload-ws.js (corrigido para ESM)
+
+dist/index.js com substituições e sem hardcoded wss://127.0.0.1
+
+ecosystem.config.cjs pronto
+
+.env.example com as envs listadas
+
+README.md curto com comandos para deploy:
+
+sql
+Copiar código
+pm2 delete ticketflow || true
+pm2 start ecosystem.config.cjs --only ticketflow
+pm2 save
+pm2 logs ticketflow --lines 100
+Me avise quando terminar para eu puxar os arquivos e subir na VM.
+
+Observações:
+
+NÃO altere o comportamento do banco (dump/DDL) — apenas organização do servidor/WS.
+
+Se algo no código depender explicitamente de type: "module", mantenha ESM; apenas aplique createRequire no preload, não troque todo projeto.

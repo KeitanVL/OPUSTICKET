@@ -1,0 +1,135 @@
+🖥️ AMBIENTE DE EXECUÇÃO — VM 93
+
+Sistema: Debian/Ubuntu Server
+Usuário: opus
+Diretório da aplicação:
+
+/home/opus/ticketflow/ticketpro1234
+
+
+Gerenciador de processos: pm2
+Serviço ativo: ticketflow
+Arquivo de configuração:
+
+/home/opus/ticketflow/ticketpro1234/ecosystem.config.cjs
+
+
+Porta Node.js: 3011
+Servidor reverse proxy: nginx
+Porta HTTPS (proxy): 443
+
+🌐 REDE E DOMÍNIOS
+Tipo	Valor
+IP interno da VM	192.168.13.93
+Hostname interno	opus-virtual-machine
+Domínio público (Cloudflare Tunnel)	ticketflow.grupoopus.com
+Proxy reverso local (nginx)	https://127.0.0.1:443 → http://127.0.0.1:3011
+WebSocket path	/v2
+Arquivo Nginx ativo:
+/etc/nginx/sites-available/ticketflow-local-443
+
+Bloco real de configuração:
+server {
+    listen 127.0.0.1:443 ssl http2;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/ssl/ticketflow.crt;
+    ssl_certificate_key /etc/nginx/ssl/ticketflow.key;
+
+    location /v2 {
+        proxy_pass http://127.0.0.1:3011;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3011;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+🗄️ BANCO DE DADOS
+Parâmetro	Valor
+Banco	PostgreSQL
+Host	127.0.0.1
+Porta	5432
+Database	ticketflow
+Usuário	ticketflow_user
+Senha	Master12.
+Extensão usada	pgcrypto (ativada)
+Teste de conexão funcional:
+PGPASSWORD='Master12.' psql -h 127.0.0.1 -U ticketflow_user -d ticketflow -c "SELECT id,email,role FROM users;"
+
+⚙️ VARIÁVEIS DE AMBIENTE ATUAIS
+NODE_ENV=production
+PORT=3011
+PUBLIC_PROTOCOL=http
+WS_PATH=/v2
+WEBSOCKET_URL=
+WS_INTERNAL_URL=
+FORCE_WSS_HOST=
+DATABASE_URL=postgresql://ticketflow_user:Master12.@127.0.0.1:5432/ticketflow?schema=public
+
+
+Essas variáveis são injetadas no pm2 via ecosystem.config.cjs.
+
+🔌 ESTRUTURA DO CÓDIGO
+Tipo	Caminho	Função
+Servidor Express	dist/prod-server.js	Serve estáticos e rotas REST
+Servidor WebSocket	dist/chunk-XCIK62YA.js	Cria WebSocketServer no path /v2
+Logs de erro	/home/opus/.pm2/logs/ticketflow-error.log	
+Frontend compilado	dist/public/	
+Index HTML	dist/public/index.html	
+🔄 TESTES FUNCIONAIS
+Teste WebSocket
+curl -k -i --http1.1 -H "Connection: Upgrade" -H "Upgrade: websocket" https://127.0.0.1/v2
+
+
+✅ Esperado:
+HTTP/1.1 400 Missing or invalid Sec-WebSocket-Key
+➡️ significa que o Nginx e o WebSocket estão respondendo corretamente.
+
+Teste HTTP
+curl -kI --resolve ticketflow.grupoopus.com:443:127.0.0.1 https://ticketflow.grupoopus.com/
+
+
+✅ Esperado:
+HTTP/2 200
+com headers server: nginx/1.18.0 e x-powered-by: Express.
+
+🔒 AUTENTICAÇÃO LOCAL
+
+Login local: admin@empresa.com
+
+Senha: Opus!2025
+
+Papel: administrador
+
+Registro criado manualmente via pgcrypto.
+
+🧱 COMPONENTES ATIVOS NA VM 93
+Serviço	Porta	Status	Notas
+PostgreSQL	5432	ativo	local
+Node.js / Express	3011	ativo	ticketflow
+Nginx (proxy HTTPS)	443	ativo	roteia / e /v2
+PM2	—	ativo	gerencia ticketflow
+Cloudflare Tunnel	—	ativo	expõe ticketflow.grupoopus.com
+📦 TESTES INTERNOS FUNCIONAIS
+
+Dentro da VM, com localhost:
+
+curl -k https://127.0.0.1/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@empresa.com","password":"Opus!2025"}'
+
+
+✅ Esperado: retorno JSON com token JWT e status 200.
